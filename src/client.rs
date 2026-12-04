@@ -975,17 +975,37 @@ impl QBitClient {
         }
     }
 
+    /// Remove trackers using one request per pipe-separated torrent hash.
+    /// URLs may be newline- or pipe-separated. If a request fails, earlier
+    /// successful removals are not rolled back and later torrents are not processed.
     pub async fn remove_trackers(&self, hashes: &str, urls: &str) -> Result<()> {
-        let url = format!("{}/api/v2/torrents/removeTrackers", self.base_url);
-        let params = [("hashes", hashes), ("urls", urls)];
-
-        let resp = self.http.post(&url).form(&params).send().await?;
-
-        if resp.status().is_success() {
-            Ok(())
-        } else {
-            Err(anyhow!("Failed to remove trackers: {}", resp.status()))
+        let hashes: Vec<_> = hashes
+            .split('|')
+            .map(str::trim)
+            .filter(|hash| !hash.is_empty())
+            .collect();
+        if hashes.is_empty() {
+            return Err(anyhow!("At least one torrent hash is required"));
         }
+        let urls = urls
+            .split(['\r', '\n', '|'])
+            .map(str::trim)
+            .filter(|url| !url.is_empty())
+            .collect::<Vec<_>>()
+            .join("|");
+        if urls.is_empty() {
+            return Err(anyhow!("At least one tracker URL is required"));
+        }
+
+        let url = format!("{}/api/v2/torrents/removeTrackers", self.base_url);
+        for hash in hashes {
+            let params = [("hash", hash), ("urls", urls.as_str())];
+            let resp = self.http.post(&url).form(&params).send().await?;
+            if !resp.status().is_success() {
+                return Err(anyhow!("Failed to remove trackers: {}", resp.status()));
+            }
+        }
+        Ok(())
     }
 
     pub async fn rename_folder(&self, hash: &str, old_path: &str, new_path: &str) -> Result<()> {
