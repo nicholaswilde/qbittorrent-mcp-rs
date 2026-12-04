@@ -1,12 +1,14 @@
 # Tracker Removal Request Formatting
 
-## Phase 1: Legacy-compatible removal and regression coverage
+## Phase 1: Legacy-compatible removal and regression coverage [checkpoint: 74e21a6]
 
 - [x] Write failing captured-HTTP regressions, then correct the client form key and separators with one scoped request per hash.
 - [x] Verify empty-input guards, error propagation and stopping after a later failure; preserve public MCP inputs and unrelated endpoints.
 - [x] Run formatting, strict Clippy, the full test suite and coverage; record actual results.
 - [x] Review affected documentation and the whole change, complete local-only manual verification and obtain the user checkpoint.
-- [~] Commit the verified change/checkpoint and record its verification note.
+- [x] Commit the verified change/checkpoint and record its verification note.
+
+Checkpoint `74e21a6` contains the fix and regression tests. An auditable local git note records the automated checks, local-only manual steps, and explicit user confirmation.
 
 ## Verification
 

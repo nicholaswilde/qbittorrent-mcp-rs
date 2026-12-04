@@ -3,8 +3,6 @@
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
 ## Incomplete Tracks
-- [ ] **Track: Tracker Removal Request Formatting**
-*Link: [./tracks/tracker_removal_20261204/](./tracks/tracker_removal_20261204/)*
 - [ ] **Track: Gemini CLI Extension for qBittorrent MCP**
 *Link: [./tracks/gemini_extension_20260212/](./tracks/gemini_extension_20260212/)*
 - [ ] **Track: HTTP Mode Integration Testing**
@@ -13,6 +11,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 *Link: [./tracks/version_flag_20260217/](./tracks/version_flag_20260217/)*
 
 ## Archived Tracks
+- [Tracker Removal Request Formatting](./archive/tracker_removal_20261204/plan.md)
 - [Feature Expansion & Polish](./archive/feature_expansion_20260126/plan.md)
 - [MCP Best Practices & Token Optimization](./archive/mcp_optimization_20260215/plan.md)
 - [GitHub Release Summary Command](./archive/release_summary_20260213/plan.md)
