@@ -112,6 +112,13 @@ brew tap nicholaswilde/tap
 brew install qbittorrent-mcp-rs
 ```
 
+### Scoop (Windows)
+
+```powershell
+scoop bucket add nicholaswilde https://github.com/nicholaswilde/scoop-bucket
+scoop install nicholaswilde/qbittorrent-mcp-rs
+```
+
 ### From Source
 
 ```bash

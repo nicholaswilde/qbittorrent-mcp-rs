@@ -29,4 +29,4 @@ This skill handles the release process by executing the `scripts/release.sh` uti
    ./scripts/release.sh 0.4.0
    ```
 
-2. If it succeeds, the new version is tagged and pushed to trigger `.github/workflows/release.yml`, which runs CI, creates the GitHub draft release, builds cross-compiled archives and `.deb` packages, and publishes `.deb` packages via `publish-deb`.
+2. If it succeeds, the new version is tagged and pushed to trigger `.github/workflows/release.yml`, which runs CI, builds cross-compiled archives and `.deb` packages, publishes the GitHub Release as a full release (`--draft=false --prerelease=false`, not a pre-release), and updates `nicholaswilde/apt`, `nicholaswilde/homebrew-tap`, and `nicholaswilde/scoop-bucket`.
