@@ -123,6 +123,18 @@ Use `ripwire` CLI (prefixed with `rtk ripwire`) for AST codebase mapping, call g
 - **Atomic Edits**: `rtk ripwire <dir> --replace-symbol-body=SYM --edit-payload=FILE` without whole-file re-reading.
 <!-- ripwire-end -->
 
+<!-- context7-begin -->
+## Context7 Live Docs CLI (`ctx7`)
+
+Use `ctx7` CLI inside `ctx_execute` (`language: "shell"`) FIRST for library, framework, SDK, CLI, or GitHub-indexed project docs, source code, or upgrade guides before falling back to `search_web`. Never register or use Context7 as MCP server.
+
+- **Doc Search**: `ctx7 search "<query>" --library <name> [--library-version <ver>]`
+- **Resolve & Query**: `ctx7 library <name> "<query>"`, `ctx7 docs <libraryId> "<query>"`
+- **Source Inspection**: `ctx7 code <libraryId> "<pattern>" [--op grep|definition|references|outline|read]`
+- **Upgrade Guide**: `ctx7 get-upgrade-guide <libraryId> <fromVersion> [toVersion]`
+- **CLI Only**: Invoke `ctx7` directly (`npx -y ctx7@latest` fallback); skip `rtk` inside `ctx_execute`. Never commit auth tokens.
+<!-- context7-end -->
+
 <!-- ripgrep-guidelines-begin -->
 ## Ripgrep Guidelines
 
