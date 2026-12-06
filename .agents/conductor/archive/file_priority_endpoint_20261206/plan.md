@@ -1,13 +1,13 @@
 # File-Priority Endpoint Correction
 
-## Phase 1: API route and priority safety
+## Phase 1: API route and priority safety [checkpoint: c7af145]
 
 - [x] Reuse fail-first captured-HTTP regressions, then correct only the client endpoint.
 - [x] Align old mocks/API reference and preserve form fields, HTTP errors and public interfaces.
 - [x] Resolve unchecked MCP priority narrowing with fail-first dispatch tests and checked conversion before HTTP.
 - [x] Rerun formatting, strict Clippy, the full CI-profile suite and measured scoped coverage after the review fix; record actual results.
 - [x] Review the whole change/documentation, complete local-only manual verification and obtain user checkpoint confirmation.
-- [~] Commit the verified change/checkpoint and attach its local verification note.
+- [x] Commit the verified change/checkpoint and attach its local verification note.
 
 ## Verification
 
@@ -26,4 +26,4 @@ Keep `QBIT_HOST` and other production settings unset; CI opt-in guards leave opt
 - All four post-fix CI-equivalent commands passed; the full suite reported 118 passes and zero failures across 31 result targets. Optional real-instance/Docker checks returned early under their opt-in guards and were not exercised.
 - Targeted LLVM coverage measured 21/22 executable regions (95.45%, 8 calls) in the client async body and 33/37 (89.19%, 13 calls) in the MCP handler async body. These are method-scoped measurements, not whole-module or whole-project coverage.
 - The accepted Important finding is resolved by the single fail-first fix pass. No Critical/Important findings remain unresolved and no Minor findings were deferred.
-- The user confirmed the local-only verification checkpoint and two-commit plan before committing. Checkpoint creation is in progress; publication is a separate step. No live file-priority change or runtime deployment is claimed.
+- The user confirmed the local-only verification checkpoint and two-commit plan before committing. Checkpoint `c7af145` was created with an auditable local verification note attached. Publication is a separate step. No live file-priority change or runtime deployment is claimed.
