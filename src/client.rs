@@ -1022,7 +1022,7 @@ impl QBitClient {
     }
 
     pub async fn set_file_priority(&self, hash: &str, id: &str, priority: i32) -> Result<()> {
-        let url = format!("{}/api/v2/torrents/setFilePrio", self.base_url);
+        let url = format!("{}/api/v2/torrents/filePrio", self.base_url);
         let params = [
             ("hash", hash),
             ("id", id),

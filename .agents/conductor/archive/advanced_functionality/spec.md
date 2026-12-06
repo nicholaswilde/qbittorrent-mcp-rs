@@ -23,7 +23,7 @@ Implement missing advanced features from the qBittorrent WebUI API v2 to provide
 ### 4. File Management
 - **Rename File**: `/api/v2/torrents/renameFile`
 - **Rename Folder**: `/api/v2/torrents/renameFolder`
-- **Set File Priority**: `/api/v2/torrents/setFilePrio`
+- **Set File Priority**: `/api/v2/torrents/filePrio`
 
 ### 5. Tag & Category Management
 - **Remove Categories**: `/api/v2/torrents/removeCategories`
