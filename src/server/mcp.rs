@@ -1914,7 +1914,9 @@ impl McpServer {
         let priority = args
             .get("priority")
             .and_then(|v| v.as_i64())
-            .ok_or(anyhow::anyhow!("Missing priority"))? as i32;
+            .ok_or(anyhow::anyhow!("Missing priority"))?;
+        let priority =
+            i32::try_from(priority).map_err(|_| anyhow::anyhow!("Priority out of range"))?;
         client.set_file_priority(hash, id, priority).await?;
         Ok(json!({ "content": [{ "type": "text", "text": "File priority updated successfully" }] }))
     }
